@@ -28,7 +28,7 @@ COPY . .
 RUN hugo --buildFuture --minify
 
 # Stage 2: Runtime (Nginx)
-FROM nginx:alpine
+FROM nginx:1.31.9-alpine
 
 # Copy static assets from builder stage
 COPY --from=builder /src/public /usr/share/nginx/html
