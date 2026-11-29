@@ -1,8 +1,5 @@
 // publication（刊行物）の札を倉庫に投入する。
 // rkey は "self" 固定。ほぼ1回だけ実行すればよい（名前/説明を変えたら再実行）。
-// 使い方:
-//   node --env-file=../../.env publish-publication.mjs --dry-run   # 中身を見るだけ
-//   node --env-file=../../.env publish-publication.mjs             # 実際に put
 import { AtpAgent } from '@atproto/api'
 import { readFile } from 'node:fs/promises'
 
@@ -20,7 +17,7 @@ const PUBLICATION = {
 const handle = process.env.BSKY_HANDLE
 const password = process.env.BSKY_APP_PASSWORD
 if (!handle || !password) {
-  console.error('NG: BSKY_HANDLE / BSKY_APP_PASSWORD が未設定です（.env を確認）')
+  console.error('NG: BSKY_HANDLE / BSKY_APP_PASSWORD が未設定です')
   process.exit(1)
 }
 const dryRun = process.argv.includes('--dry-run')

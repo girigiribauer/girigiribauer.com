@@ -1,10 +1,6 @@
 // document（記事ごとの札）を倉庫と同期する。
 // Hugo が出力した public/standardsite.json を「あるべき状態」として、
 // 倉庫の既存 document と突き合わせ、差分（新規/更新/削除）だけを applyWrites で反映する。
-// 使い方:
-//   node --env-file=../../.env reconcile-documents.mjs --dry-run   # 差分を見るだけ
-//   node --env-file=../../.env reconcile-documents.mjs             # 新規/更新を反映
-//   node --env-file=../../.env reconcile-documents.mjs --prune     # 記事が消えた札の削除も行う
 import { AtpAgent } from '@atproto/api'
 import { readFile } from 'node:fs/promises'
 
@@ -14,7 +10,7 @@ const JSON_PATH = process.env.STANDARDSITE_JSON ?? '../../public/standardsite.js
 const handle = process.env.BSKY_HANDLE
 const password = process.env.BSKY_APP_PASSWORD
 if (!handle || !password) {
-  console.error('NG: BSKY_HANDLE / BSKY_APP_PASSWORD が未設定です（.env を確認）')
+  console.error('NG: BSKY_HANDLE / BSKY_APP_PASSWORD が未設定です')
   process.exit(1)
 }
 const dryRun = process.argv.includes('--dry-run')
