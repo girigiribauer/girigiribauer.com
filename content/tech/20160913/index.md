@@ -53,7 +53,7 @@ user.name などをグローバルで一括指定する代わりに、
 
 	function gituser-personal() {
 	  git config user.name "girigiribauer"
-	  git config user.email "girigiribauer@gmail.com"
+	  git config user.email "girigiribauer@example.com"
 	  git config --list
 	}
 
