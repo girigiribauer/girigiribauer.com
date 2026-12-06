@@ -44,3 +44,7 @@ aliases:
 ## まとめ
 
 - diffを取る
+
+## 出典 {.sources}
+
+- ドラマ『24 -TWENTY FOUR-』

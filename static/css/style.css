@@ -271,6 +271,21 @@ h6 {
     padding-left: 2rem;
 }
 
+.content h2.sources {
+    margin-bottom: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--color-slate-11);
+}
+
+.content h2.sources + ul {
+    margin-top: 0;
+    padding-left: 1.25rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--color-slate-11);
+}
+
 .full-width-hr {
     border: 0;
     border-top: 1px solid #eaeaea;

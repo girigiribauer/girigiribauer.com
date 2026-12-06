@@ -46,6 +46,34 @@
 {{ with .OutputFormats.Get "RSS" }}
 <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Site.Title }}">
 {{- end }}
+{{- with .OutputFormats.Get "markdown" }}
+{{- $mdHref := .Permalink }}
+{{- if eq $.Kind "section" }}{{ $mdHref = printf "%sindex.md" ($.Paginator.URL | absURL) }}{{ end }}
+<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ $mdHref }}">
+{{- end }}
+
+{{- $ld := dict -}}
+{{- if .IsHome -}}
+  {{- $ld = dict "@context" "https://schema.org" "@type" "WebSite" "name" $siteTitle "url" .Site.BaseURL "description" $description "inLanguage" "ja" -}}
+{{- else if and .IsPage (in (slice "tech" "biz" "misc") .Section) -}}
+  {{- $ld = dict
+      "@context" "https://schema.org"
+      "@type" "BlogPosting"
+      "headline" .Title
+      "description" ($description | plainify | chomp)
+      "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+      "url" .Permalink
+      "inLanguage" "ja"
+      "author" (dict "@type" "Person" "name" .Site.Params.author "url" .Site.BaseURL)
+      "isPartOf" (dict "@type" "Blog" "name" $siteTitle "url" .Site.BaseURL)
+  -}}
+  {{- if .Lastmod.After .Date }}{{ $ld = merge $ld (dict "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")) }}{{ end -}}
+  {{- with $image }}{{ $ld = merge $ld (dict "image" .) }}{{ end -}}
+  {{- with .Params.tags }}{{ $ld = merge $ld (dict "keywords" .) }}{{ end -}}
+{{- end }}
+{{- with $ld }}
+<script type="application/ld+json">{{ . | jsonify | safeJS }}</script>
+{{- end }}
 
 <meta name="theme-color" content="#ffffff">
 

@@ -1,7 +1,6 @@
 baseURL = "https://girigiribauer.com/"
 locale = "ja-jp"
 title = "ばうあーろぐ"
-enableRobotsTXT = true
 enableEmoji = true
 # generator メタは出力しない（Hugoはトップページに自動注入するため設定でも止める）
 disableHugoGeneratorInject = true
@@ -28,11 +27,19 @@ unsafe= true
 
 # standard.site 用の記事一覧 JSON を /standardsite.json として出力する
 [outputs]
-home = ["HTML", "RSS", "standardsite"]
+home = ["HTML", "RSS", "standardsite", "markdown", "llmstxt"]
+section = ["HTML", "RSS", "markdown"]
+page = ["HTML", "markdown"]
 
 [outputFormats.standardsite]
 mediaType = "application/json"
 baseName = "standardsite"
+isPlainText = true
+notAlternative = true
+
+[outputFormats.llmstxt]
+mediaType = "text/plain"
+baseName = "llms"
 isPlainText = true
 notAlternative = true
 

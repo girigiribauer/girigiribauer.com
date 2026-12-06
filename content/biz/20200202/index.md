@@ -128,3 +128,7 @@ SCP理論からしてみたら「差別化戦略」取った方が独占につ�
 ## 参考 URL {#refs}
 
 - https://www.amazon.co.jp/gp/product/4478109575
+
+## 出典 {.sources}
+
+- 入山章栄『世界標準の経営理論』
